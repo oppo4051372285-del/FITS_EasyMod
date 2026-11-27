@@ -40,9 +40,6 @@ namespace FITS_EasyMod
 
         internal static ManualLogSource LogInstance;
 
-        // Deck Unlocker
-        internal static ConfigEntry<bool> UnlockAllProgressionDecks;
-
         // Per-Class Heal % and Free Move Cards
         internal static readonly Dictionary<DeckClass, ConfigEntry<int>> ClassHealPercent = new();
         internal static readonly Dictionary<DeckClass, ConfigEntry<int>> ClassFreeMoves = new();
@@ -71,12 +68,6 @@ namespace FITS_EasyMod
         public override void Load()
         {
             LogInstance = Log;
-
-            UnlockAllProgressionDecks = Config.Bind(
-                "0. General",
-                "UnlockAllProgressionDecks",
-                true,
-                "Unlocks all progression/level-locked starter decks on the Deck Select screen.");
 
             BindClassStats(DeckClass.Counter,    0,  1, "Counter Striker (The Middle): 0% heal, 1 free move");
             BindClassStats(DeckClass.Slasher,    0,  2, "Slasher (Blood): 0% passive heal (uses Blood Siphon), 2 free moves");
@@ -163,56 +154,6 @@ namespace FITS_EasyMod
         private static readonly Color MiddlePurpleUI = new Color(0.76f, 0.28f, 1.0f, 1.0f);
         private static readonly Color SlasherCrimsonAura = new Color(0.88f, 0.08f, 0.14f, 1.0f);
         private static readonly Color SlasherCrimsonUI = new Color(1.0f, 0.22f, 0.28f, 1.0f);
-
-        /// <summary>
-        /// Unlocks all progression/level-locked starter decks when opening the Deck Select screen.
-        /// </summary>
-        [HarmonyPatch(typeof(DeckSelectUISystem), nameof(DeckSelectUISystem.Setup))]
-        [HarmonyPrefix]
-        public static void DeckSelectUISystem_Setup_Prefix()
-        {
-            try
-            {
-                if (!Plugin.UnlockAllProgressionDecks.Value) return;
-                var deckSys = DeckDataSystem.Instance;
-                if (deckSys == null) return;
-
-                int unlockedCount = 0;
-                if (deckSys.decks != null)
-                {
-                    for (int i = 0; i < deckSys.decks.Length; i++)
-                    {
-                        var d = deckSys.decks[i];
-                        if (d != null && d.UnlockLevel > 0)
-                        {
-                            d.UnlockLevel = 0;
-                            unlockedCount++;
-                        }
-                    }
-                }
-                if (deckSys.allDecks != null)
-                {
-                    for (int i = 0; i < deckSys.allDecks.Count; i++)
-                    {
-                        var d = deckSys.allDecks[i];
-                        if (d != null && d.UnlockLevel > 0)
-                        {
-                            d.UnlockLevel = 0;
-                            unlockedCount++;
-                        }
-                    }
-                }
-
-                if (unlockedCount > 0)
-                {
-                    Plugin.LogInstance?.LogInfo($"[Deck Unlocker] Unlocked {unlockedCount} progression-locked starter deck entries!");
-                }
-            }
-            catch (Exception ex)
-            {
-                Plugin.LogInstance?.LogError($"Error in DeckSelectUISystem_Setup_Prefix: {ex}");
-            }
-        }
 
         private static DeckClass DetectCurrentDeckClass(out string debugDeckLabel)
         {

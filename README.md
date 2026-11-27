@@ -3,13 +3,12 @@
 > **Note (Made with AI — Heavily Unbalanced / Experimental):**
 > This mod was created using AI purely for fun. It is **heavily unbalanced, rough, and incomplete** — not intended to be a serious or well-balanced gameplay overhaul! Anyone is completely free to fork, rebalance, modify, or continue developing it however you like (MIT License).
 
-A **BepInEx 6 (Unity IL2CPP x64)** experimental mod for **Fights in Tight Spaces** that unlocks all starter decks and adds heavily overpowered per-class passive perks, free movement cards, auto-attacks, and themed mechanics for all 8 deck classes.
+A **BepInEx 6 (Unity IL2CPP x64)** experimental mod for **Fights in Tight Spaces** that adds heavily overpowered per-class passive perks, free movement cards, auto-attacks, and themed mechanics for all 8 deck classes.
 
 ---
 
 ## Features
 
-- **Unlock All Progression Decks**: Unlocks all level/progression-locked starter decks on the Deck Select screen.
 - **Per-Class Passive Heal & Free Movement Cards**: Grants per-turn % Max HP healing and free 0-cost `Slip+` movement cards tailored to each of the 8 deck classes (`Balanced`, `Counter`, `Aggressive`, `Trickster`, `Grappler`, `Slasher`, `Gun-Fu`, `Companion`).
 - **Counter Striker (The Middle — Limbus Company Inspired)**:
   - Turn-start Block equal to `150%` of Missing HP (`MissingHpBlockRatio = 1.5`).
