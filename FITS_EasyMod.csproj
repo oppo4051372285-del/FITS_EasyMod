@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>FITS_EasyMod</AssemblyName>
+    <RootNamespace>FITS_EasyMod</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="..\core\0Harmony.dll" Private="false" />
+    <Reference Include="..\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="..\core\BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="..\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="..\core\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="..\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="..\interop\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="..\interop\UtilityAssembly.dll" Private="false" />
+    <Reference Include="..\interop\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="..\interop\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="..\interop\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="..\interop\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="..\interop\UnityEngine.InputLegacyModule.dll" Private="false" />
+  </ItemGroup>
+</Project>
